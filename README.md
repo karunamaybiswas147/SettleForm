@@ -9,6 +9,40 @@ A local-first merchant payout reconciliation workspace paired with a scroll-chor
 - **Reconciliation Workspace (`src/terminal.js`)**: Built-in sample batch (`STL-1042` with an open ₹30 shortfall), one-click ambiguous ₹150 pair demo, custom CSV imports, documented deductions/credits, and persisted review history.
 - **Walkthrough Video (`public/walkthrough.webm`)**: Local 1280×720 animated reconciliation walkthrough playable inside the modal viewer.
 
+##Flowchart
+flowchart TD
+    START["Load Workspace - Demo STL-1042, STL-1048 Pair, or Upload CSVs <= 1.5 MB"] --> PARSE["importPair() - Validate headers, unique IDs, YYYY-MM-DD dates & positive INR amounts"]
+    PARSE -->|"Parse to integer paise (parseAmount)"| PAYOUTCHECK{"Exactly 1 payout row per batch_id?"}
+    PAYOUTCHECK -->|"No"| ERR["Reject import & keep existing workspace intact"]
+    PAYOUTCHECK -->|"Yes"| DEDUP{"Identical to already imported CSV data?"}
+    DEDUP -->|"Yes"| KEEP["Preserve existing human reviews & adjustments"]
+    DEDUP -->|"No"| INDEX["reconcile() - Index sales by typed reference & by type/amount"]
+
+    KEEP --> INDEX
+    INDEX --> LINE["Inspect next provider statement line"]
+    LINE --> TYPE{"Line type?"}
+    TYPE -->|"fee"| FEE["Add to batch fees - Status: Fee"]
+    TYPE -->|"payout"| REP["Set batch reported total - Status: Reported"]
+    TYPE -->|"sale or refund"| AUTO{"Unique non-empty reference, 1 sales match & exact amount?"}
+
+    AUTO -->|"Yes"| MATCH["Link automatically - Status: Matched"]
+    AUTO -->|"No"| PRIOR{"Prior human review recorded for line?"}
+    PRIOR -->|"Yes"| REVIEWED["Restore confirmed match - Status: Reviewed"]
+    PRIOR -->|"No"| QUEUE["Queue in pending Review list with compatible candidates"]
+
+    QUEUE --> HUMAN["Merchant selects candidate & submits written evidence"]
+    HUMAN --> REVIEWED
+
+    FEE --> CALC
+    REP --> CALC
+    MATCH --> CALC
+    REVIEWED --> CALC
+
+    CALC["Compute: expected = sales - refunds - fees + adjustment"] --> DIFF{"difference = expected - reported == 0?"}
+    DIFF -->|"Yes"| BAL["Batch Status: Balanced"]
+    DIFF -->|"No"| ADJ["Optional: Record Deduction or Credit adjustment with evidence"]
+    ADJ --> CALC
+    BAL --> EXP["Export audited CSV via asCSV()"]
 ## Local Setup & Commands
 
 ```bash
