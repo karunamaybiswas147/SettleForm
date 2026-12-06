@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e0c">
+  <meta name="description" content="Settleform reconciles merchant sales, refunds, and payout reports locally in exact integer paise.">
+  <meta property="og:title" content="Settleform — Merchant payout reconciler">
+  <meta property="og:description" content="Trace merchant sales, refunds, and processing fees to a single settlement batch and inspect every open discrepancy.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <title>Settleform — Merchant payout reconciler</title>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 36 36"><path fill="currentColor" d="M2 11 18 2l16 9-16 9zM2 17l5-2.8L18 20.5l11-6.3 5 2.8-16 9.3zM2 23.4l5-2.9L18 27l11-6.5 5 2.9L18 33z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-6-7 6 7 6-7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="stage-backdrop" aria-hidden="true">
+    <div id="core" role="img" aria-label="Interactive three-dimensional Settleform ledger core"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="shell bar-inner">
+      <a class="brand" href="#overview" aria-label="Settleform home"><svg aria-hidden="true"><use href="#mark"/></svg>Settleform</a>
+      <nav aria-label="Main navigation" class="nav-track">
+        <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#engine">Engine</a>
+        <a href="#report">Sample report</a>
+      </nav>
+      <button class="head-cta" type="button" data-launch>Launch workspace <svg class="icon"><use href="#external"/></svg></button>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <aside class="chapter-rail" aria-label="Chapter progress navigation">
+    <a href="#overview" class="rail-link is-active" data-rail="overview" aria-label="Overview" title="Overview">01</a>
+    <a href="#workflow" class="rail-link" data-rail="workflow" aria-label="Workflow" title="Workflow">02</a>
+    <a href="#engine" class="rail-link" data-rail="engine" aria-label="Engine" title="Engine">03</a>
+    <a href="#report" class="rail-link" data-rail="report" aria-label="Sample report" title="Sample report">04</a>
+  </aside>
+
+  <main id="main">
+    <section id="overview" class="hero shell" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline">Every payout,<br><span>accounted for.</span></h1>
+        <p class="intro">Settleform reconciles merchant sales, refunds, and processing fees against provider payout statements, then flags every open&nbsp;discrepancy.</p>
+        <div class="actions">
+          <button class="primary" type="button" data-launch>Launch workspace <svg class="icon"><use href="#arrow"/></svg></button>
+          <button class="watch" type="button" id="watch"><span class="play-circle"><svg class="icon"><use href="#play"/></svg></span>Watch walkthrough</button>
+        </div>
+        <ul class="hero-specs" aria-label="Core engineering guarantees">
+          <li>Integer paise arithmetic</li>
+          <li>Ambiguous match guard</li>
+          <li>Local browser CSV workspace</li>
+        </ul>
+      </div>
+      <div class="stage-window" aria-hidden="true">
+        <div class="frame"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="hero-foot">
+        <a class="scroll-link mono" href="#workflow"><span><svg class="icon"><use href="#down"/></svg></span> Explore the system</a>
+      </div>
+    </section>
+
+    <section id="workflow" class="section workflow" aria-labelledby="workflow-title">
+      <div class="shell workflow-grid">
+        <div class="workflow-column">
+          <div class="section-intro-panel">
+            <h2 id="workflow-title">How it works<span>.</span></h2>
+            <p class="section-lead">Select any stage to inspect how Settleform parses, matches, and audits each&nbsp;settlement.</p>
+          </div>
+          <div class="step-selector" role="tablist" aria-label="Reconciliation pipeline stages">
+            <button type="button" role="tab" class="step-btn is-active" aria-selected="true" data-step="0" data-layer="4">
+              <span class="step-idx mono">01</span>
+              <span class="step-name">Ingest sales &amp; payout CSVs</span>
+            </button>
+            <button type="button" role="tab" class="step-btn" aria-selected="false" data-step="1" data-layer="3">
+              <span class="step-idx mono">02</span>
+              <span class="step-name">Parse in exact integer paise</span>
+            </button>
+            <button type="button" role="tab" class="step-btn" aria-selected="false" data-step="2" data-layer="2">
+              <span class="step-idx mono">03</span>
+              <span class="step-name">Match unique references 1:1</span>
+            </button>
+            <button type="button" role="tab" class="step-btn" aria-selected="false" data-step="3" data-layer="1">
+              <span class="step-idx mono">04</span>
+              <span class="step-name">Guard ambiguous ₹150 pairs</span>
+            </button>
+            <button type="button" role="tab" class="step-btn" aria-selected="false" data-step="4" data-layer="0">
+              <span class="step-idx mono">05</span>
+              <span class="step-name">Export audited reconciliation</span>
+            </button>
+          </div>
+        </div>
+        <div class="workflow-right">
+          <article class="inspector-card" id="stage-inspector" aria-live="polite">
+            <div class="inspector-head">
+              <span class="mono inspector-tag" id="inspector-tag">Stage 01 · Local CSV Ingest</span>
+              <span class="inspector-chip" id="inspector-chip">Zero upload</span>
+            </div>
+            <h3 id="inspector-title">Import your records</h3>
+            <p id="inspector-desc">Bring your sales ledger and provider payout CSV into a private browser workspace. Schema checks reject malformed dates, duplicate headers, and missing batch payout&nbsp;totals.</p>
+            <div class="inspector-actions">
+              <button class="primary" type="button" data-launch>Launch workspace <svg class="icon"><use href="#arrow"/></svg></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="engine" class="section engine" aria-labelledby="engine-title">
+      <div class="shell engine-grid">
+        <div class="engine-copy">
+          <div class="section-intro-panel">
+            <h2 id="engine-title">Built for deterministic<br><span>payout proof.</span></h2>
+            <p class="section-lead">Every total stays reproducible down to one paisa, and every manual override records its&nbsp;evidence.</p>
+          </div>
+          <div class="proof-list">
+            <article class="proof-item">
+              <h3>Integer paise arithmetic</h3>
+              <p>Parses INR values as exact integer paise so multi-row fees and partial refunds never drift from floating-point&nbsp;rounding.</p>
+            </article>
+            <article class="proof-item">
+              <h3>Human-in-the-loop review</h3>
+              <p>When two identical ₹150 sales lack reference IDs, the engine pauses and requests evidence instead of guessing&nbsp;silently.</p>
+            </article>
+            <article class="proof-item">
+              <h3>Idempotent CSV re-imports</h3>
+              <p>Re-importing identical records preserves every confirmed match and adjustment timestamp without inflating&nbsp;totals.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="engine-sim">
+          <article class="sim-card" aria-label="Interactive settlement scenario preview">
+            <div class="sim-tabs" role="tablist" aria-label="Preview batch scenarios">
+              <button type="button" role="tab" class="sim-tab is-active" aria-selected="true" data-sim="shortfall">STL-1042 · ₹30 Gap</button>
+              <button type="button" role="tab" class="sim-tab" aria-selected="false" data-sim="ambiguous">STL-1048 · ₹150 Pair</button>
+              <button type="button" role="tab" class="sim-tab" aria-selected="false" data-sim="balanced">Resolved · ₹0</button>
+            </div>
+            <div class="sim-body" id="sim-body">
+              <div class="sim-stat-row">
+                <div><span class="mono">Expected</span><strong id="sim-expected">₹830.00</strong></div>
+                <div><span class="mono">Reported</span><strong id="sim-reported">₹800.00</strong></div>
+                <div><span class="mono">Status</span><strong class="sim-accent" id="sim-status">₹30 Shortfall</strong></div>
+              </div>
+              <p class="sim-note" id="sim-note">4 matched lines + ₹20 fee leave an unexplained ₹30 deduction ready for memo&nbsp;adjustment.</p>
+              <div class="sim-footer">
+                <button class="primary" type="button" data-launch>Open in workspace <svg class="icon"><use href="#arrow"/></svg></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="report" class="section sample" aria-labelledby="report-title">
+      <div class="shell sample-layout">
+        <div class="sample-column">
+          <div class="sample-copy">
+            <h2 id="report-title">Follow the<br><span>difference.</span></h2>
+            <p class="intro">A merchant records ₹1,000 in sales while the provider reports an ₹800 payout. Open the sample batch to trace the remaining&nbsp;₹30.</p>
+            <div class="actions">
+              <button class="primary" type="button" data-launch>Launch workspace <svg class="icon"><use href="#arrow"/></svg></button>
+              <button class="head-cta" type="button" data-launch-ambiguous>Try ambiguous ₹150 demo</button>
+            </div>
+          </div>
+          <article class="receipt" aria-label="Sample settlement summary">
+            <div class="receipt-top mono"><span>Settlement summary</span><span>INR</span></div>
+            <dl>
+              <div><dt>Captured sales</dt><dd>₹1,000.00</dd></div>
+              <div><dt>Refunds</dt><dd>−₹150.00</dd></div>
+              <div><dt>Processing fees</dt><dd>−₹20.00</dd></div>
+              <div><dt>Expected payout</dt><dd>₹830.00</dd></div>
+              <div><dt>Reported payout</dt><dd>₹800.00</dd></div>
+              <div class="difference"><dt>Open difference</dt><dd>₹30.00</dd></div>
+            </dl>
+          </article>
+        </div>
+        <div class="stage-bay" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="trackball-card" aria-label="Three-dimensional core orientation">
+    <div class="trackball-head">
+      <span class="mono">Core quaternion</span>
+      <button type="button" class="trackball-reset" id="trackball-reset">Reset</button>
+    </div>
+    <div class="trackball-quat mono" id="quat-readout">0.00 · 0.00 · 0.00 · 1.00</div>
+    <div class="trackball-pad" id="trackball-pad" role="slider" tabindex="0" aria-label="Drag to rotate 3D core" aria-valuetext="Default angle">
+      <span class="trackball-dot" id="trackball-dot"></span>
+    </div>
+  </aside>
+
+  <aside class="hud-dock" aria-label="Three-dimensional scene controls">
+    <span class="hud-label mono" id="stage-readout">SF-01 · Core</span>
+    <div class="hud-presets" role="group" aria-label="Camera chapters">
+      <button type="button" class="hud-btn is-active" data-chapter="overview">Core</button>
+      <button type="button" class="hud-btn" data-chapter="workflow">Explode</button>
+      <button type="button" class="hud-btn" data-chapter="engine">Engine</button>
+      <button type="button" class="hud-btn" data-chapter="report">Audit</button>
+    </div>
+    <button id="motion" type="button" aria-label="Pause animation" title="Pause animation"><svg class="icon"><use href="#pause"/></svg></button>
+  </aside>
+
+  <footer>
+    <div class="shell">
+      <a class="brand" href="#overview"><svg aria-hidden="true"><use href="#mark"/></svg>Settleform</a>
+      <a class="back-top" href="#overview">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <dialog id="film" aria-labelledby="film-title">
+    <div class="film-head">
+      <h2 id="film-title">Reconciliation walkthrough</h2>
+      <button type="button" aria-label="Close walkthrough"><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <video controls playsinline preload="none" aria-label="Animated example showing sales, refunds, fees and the final payout difference" src="/walkthrough.webm"></video>
+    <p>₹1,000 in sales − ₹150 in refunds − ₹20 in fees = ₹830 expected. An ₹800 reported payout leaves ₹30 to&nbsp;review.</p>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
